@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natura Luxe - Soins Capillaires Naturels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #F5F1E8;
+            --sage: #8B9D83;
+            --forest: #2C3E2D;
+            --gold: #C9A35C;
+            --terracotta: #D4A088;
+            --white: #FFFFFF;
+            --shadow: rgba(44, 62, 45, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--cream);
+            color: var(--forest);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(245, 241, 232, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid rgba(139, 157, 131, 0.2);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--forest);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--forest);
+            font-weight: 400;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            background: var(--sage);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 90px;
+            height: 80vh;
+            background: linear-gradient(135deg, var(--sage) 0%, var(--forest) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><path d="M0,500 Q250,300 500,500 T1000,500 L1000,1000 L0,1000 Z" fill="rgba(245,241,232,0.1)"/></svg>');
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            color: var(--cream);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--cream);
+            max-width: 500px;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--gold);
+            color: var(--forest);
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.6s backwards;
+            box-shadow: 0 10px 30px rgba(201, 163, 92, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 163, 92, 0.4);
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, rgba(139, 157, 131, 0.1), rgba(212, 160, 136, 0.1));
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            text-align: center;
+        }
+
+        .about-intro {
+            font-size: 1.3rem;
+            color: var(--forest);
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--sage);
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            line-height: 1.9;
+        }
+
+        .about-text strong {
+            color: var(--forest);
+            font-weight: 600;
+        }
+
+        .featured-product {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem auto;
+            max-width: 900px;
+            box-shadow: 0 10px 40px var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            animation: fadeInUp 1s ease;
+        }
+
+        .featured-product img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .featured-text {
+            text-align: left;
+        }
+
+        .featured-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--forest);
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--sage);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .featured-text .highlight {
+            background: linear-gradient(135deg, var(--gold), var(--terracotta));
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-style: normal;
+            font-weight: 500;
+            margin-top: 1.5rem;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .featured-product {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+
+            .featured-text {
+                text-align: center;
+            }
+        }
+
+        /* Categories */
+        .categories {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--forest);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--sage);
+            margin-bottom: 4rem;
+            font-size: 1.1rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(44, 62, 45, 0.15);
+        }
+
+        .category-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--sage), var(--terracotta));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-image::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+        }
+
+        .category-content {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .category-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--forest);
+        }
+
+        .category-content p {
+            color: var(--sage);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Products */
+        .products {
+            padding: 6rem 5%;
+            background: white;
+        }
+
+        .products-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .product-card {
+            background: var(--cream);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 50px rgba(44, 62, 45, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #E8DCC4, #C9B998);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: var(--forest);
+        }
+
+        .product-description {
+            color: var(--sage);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--forest);
+        }
+
+        .add-to-cart {
+            background: var(--sage);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: var(--forest);
+            transform: translateY(-2px);
+        }
+
+        /* Benefits */
+        .benefits {
+            padding: 6rem 5%;
+            background: var(--forest);
+            color: var(--cream);
+        }
+
+        .benefits-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .benefit-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-item p {
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--forest);
+            color: var(--cream);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(245, 241, 232, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--cream);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(245, 241, 232, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .product-grid, .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .category-card {
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .category-card:nth-child(1) { animation-delay: 0.1s; }
+        .category-card:nth-child(2) { animation-delay: 0.2s; }
+        .category-card:nth-child(3) { animation-delay: 0.3s; }
+        .category-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .product-card {
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Natura Luxe</div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#produits">Produits</a></li>
+                <li><a href="#categories">Catégories</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+            </ul>
+            <div class="cart-icon">🛒</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <h1>Révélez la beauté<br>naturelle de vos cheveux</h1>
+            <p>Découvrez notre collection exclusive de soins capillaires naturels et luxueux, formulés avec les meilleurs ingrédients pour sublimer votre chevelure.</p>
+            <a href="https://www.google.com/search?q=terrebella" target="_blank" class="cta-button">DÉCOUVRIR</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="apropos">
+        <div class="about-container">
+            <div class="about-content">
+                <h2 class="section-title">À Propos de Nous</h2>
+                <p class="about-intro">Bienvenue chez Natura Luxe ! Je suis un jeune passionné d'informatique, mais aussi profondément captivé par l'univers des soins capillaires, des shampoings et de tous les produits qui subliment nos cheveux.</p>
+                
+                <p class="about-text">Cette double passion m'a permis de créer ce site pour partager avec vous les meilleurs produits capillaires disponibles en Tunisie. J'ai découvert l'excellence de marques comme <strong>Terrabella</strong>, disponible à Djerba Guellela, qui propose des formules exceptionnelles comme leur shampoing réparateur à la grenade, coco et kératine.</p>
+                
+                <div class="featured-product">
+                    <img src="terrabella.png" alt="Terrabella Shampoing Réparateur Grenade">
+                    <div class="featured-text">
+                        <h3>Notre Coup de Cœur : Terrabella</h3>
+                        <p>"Depuis que j'utilise le shampoing et le masque mes cheveux revivent !!! Merci beaucoup ça fait des années que je cherchais une gamme efficace !"</p>
+                        <p class="highlight">🌟 Disponible à Djerba Guellela</p>
+                    </div>
+                </div>
+
+                <p class="about-text">Mon objectif est simple : vous aider à trouver les produits parfaits pour vos cheveux en combinant ma passion pour la technologie avec mon amour des soins capillaires naturels et efficaces.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <h2 class="section-title">Nos Collections</h2>
+        <p class="section-subtitle">Trouvez les soins parfaits pour votre type de cheveux</p>
+        
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-image">🌿</div>
+                <div class="category-content">
+                    <h3>Shampoings</h3>
+                    <p>Formules douces et purifiantes pour un nettoyage en profondeur respectueux de vos cheveux</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-image">✨</div>
+                <div class="category-content">
+                    <h3>Masques</h3>
+                    <p>Soins intensifs pour nourrir, réparer et revitaliser vos cheveux en profondeur</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-image">💧</div>
+                <div class="category-content">
+                    <h3>Après-shampoings</h3>
+                    <p>Démêlants et hydratants pour des cheveux doux, soyeux et faciles à coiffer</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-image">🌸</div>
+                <div class="category-content">
+                    <h3>Soins Spécialisés</h3>
+                    <p>Solutions ciblées pour chaque besoin : volume, brillance, anti-frisottis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="produits">
+        <div class="products-container">
+            <h2 class="section-title">Nos Produits Phares</h2>
+            <p class="section-subtitle">Sélection de nos best-sellers</p>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&h=700&fit=crop" alt="Shampoing Argan & Miel">
+                        <span class="product-badge">Nouveau</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Shampoing Argan & Miel</h3>
+                        <p class="product-description">Shampoing nourrissant à l'huile d'argan bio et au miel pour cheveux secs et abîmés</p>
+                        <div class="product-footer">
+                            <span class="product-price">45 DT</span>
+                            <button class="add-to-cart">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&h=700&fit=crop" alt="Masque Réparateur">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Masque Réparateur Intense</h3>
+                        <p class="product-description">Masque profondément réparateur aux protéines de soie et kératine végétale</p>
+                        <div class="product-footer">
+                            <span class="product-price">65 DT</span>
+                            <button class="add-to-cart">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=600&h=700&fit=crop" alt="Après-shampoing Coco">
+                        <span class="product-badge">Bio</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Après-shampoing Coco</h3>
+                        <p class="product-description">Soin démêlant à l'huile de coco vierge pour une brillance exceptionnelle</p>
+                        <div class="product-footer">
+                            <span class="product-price">38 DT</span>
+                            <button class="add-to-cart">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1617897903246-719242758050?w=600&h=700&fit=crop" alt="Sérum Anti-Frisottis">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Sérum Anti-Frisottis</h3>
+                        <p class="product-description">Sérum léger à l'huile d'amande douce pour contrôler les frisottis toute la journée</p>
+                        <div class="product-footer">
+                            <span class="product-price">52 DT</span>
+                            <button class="add-to-cart">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&h=700&fit=crop" alt="Shampoing Purifiant">
+                        <span class="product-badge">Populaire</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Shampoing Purifiant</h3>
+                        <p class="product-description">Shampoing détoxifiant au charbon actif et menthe pour cuir chevelu sensible</p>
+                        <div class="product-footer">
+                            <span class="product-price">42 DT</span>
+                            <button class="add-to-cart">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1629198726415-730b66d4e7e6?w=600&h=700&fit=crop" alt="Masque Volume">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Masque Volume & Force</h3>
+                        <p class="product-description">Masque fortifiant à la biotine et au collagène marin pour cheveux fins</p>
+                        <div class="product-footer">
+                            <span class="product-price">58 DT</span>
+                            <button class="add-to-cart">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="benefits-container">
+            <div class="benefit-item">
+                <span class="benefit-icon">🌱</span>
+                <h3>100% Naturel</h3>
+                <p>Tous nos produits sont formulés avec des ingrédients naturels et biologiques certifiés</p>
+            </div>
+
+            <div class="benefit-item">
+                <span class="benefit-icon">🚚</span>
+                <h3>Livraison Gratuite</h3>
+                <p>Livraison offerte partout en Tunisie pour toute commande supérieure à 100 DT</p>
+            </div>
+
+            <div class="benefit-item">
+                <span class="benefit-icon">💝</span>
+                <h3>Échantillons Offerts</h3>
+                <p>Recevez des échantillons gratuits avec chaque commande pour découvrir notre gamme</p>
+            </div>
+
+            <div class="benefit-item">
+                <span class="benefit-icon">🔒</span>
+                <h3>Paiement Sécurisé</h3>
+                <p>Transactions 100% sécurisées pour votre tranquillité d'esprit</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Natura Luxe</h4>
+                <p>Votre destination pour des soins capillaires naturels et luxueux en Tunisie.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Liens Rapides</h4>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#produits">Produits</a></li>
+                    <li><a href="#categories">Catégories</a></li>
+                    <li><a href="#apropos">À Propos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Service Client</h4>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Livraison</a></li>
+                    <li><a href="#">Retours</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Suivez-nous</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">TikTok</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Natura Luxe. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add to cart functionality
+        const cartButtons = document.querySelectorAll('.add-to-cart');
+        let cartCount = 0;
+
+        cartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                cartCount++;
+                this.textContent = '✓ Ajouté';
+                this.style.background = 'var(--gold)';
+                this.style.color = 'white';
+                
+                setTimeout(() => {
+                    this.textContent = 'Ajouter';
+                    this.style.background = 'var(--sage)';
+                    this.style.color = 'white';
+                }, 2000);
+
+                // Animation effect
+                this.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.category-card, .product-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
